@@ -1,0 +1,66 @@
+# Implementation Plan: Landing Page with Hero, Services & Contact
+
+**Branch**: `001-landing-page` | **Date**: 2026-03-03 | **Spec**: [spec.md](spec.md)  
+**Input**: Feature specification from `/specs/001-landing-page/spec.md`
+
+## Summary
+
+Build the Appsthru public-facing website using the **astrostarterpro** Astro theme: a homepage with a hero section and services overview, plus a dedicated contact page with a spam-resistant obfuscated email address. All pages must achieve Lighthouse ≥ 90 and meet WCAG 2.1 AA. Email obfuscation is implemented via a CSS `direction: rtl` technique — no client-side JavaScript required — satisfying the no-JS fallback requirement while keeping the address out of the HTML source.
+
+## Technical Context
+
+**Language/Version**: TypeScript (strict mode) + Astro 5  
+**Primary Dependencies**: astrostarterpro theme (devgelo-labs/astro-starter-pro), Tailwind CSS 4  
+**Storage**: N/A — static Markdown/TypeScript content files (no database)  
+**Testing**: Lighthouse CI (performance ≥ 90), axe-core or similar WCAG 2.1 AA automated checks  
+**Target Platform**: GitHub Pages (static export), modern browsers (desktop + mobile)  
+**Project Type**: Static marketing website  
+**Performance Goals**: Lighthouse performance score ≥ 90 on desktop and mobile  
+**Constraints**: Must build with `astro build` with zero errors; zero-JS by default (Astro islands); email obfuscation must be readable with JavaScript disabled  
+**Scale/Scope**: 2 pages (homepage `/` + contact `/contact`)
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+| Principle | Status | Notes |
+|-----------|--------|-------|
+| **I. Content-First** | ✅ Pass | Homepage has documented purpose (communicate Appsthru's value proposition) and target audience (prospective clients). Copy and messaging defined in spec before any UI work. |
+| **II. Performance by Default** | ✅ Pass | Static generation is the default. Lighthouse ≥ 90 is a hard success criterion (SC-002). Email obfuscation uses CSS only — no `client:*` hydration directive required. |
+| **III. Accessibility & Clarity** | ✅ Pass | WCAG 2.1 AA compliance required (FR-009, FR-010). Alt text on all images (FR-008). Keyboard navigation and focus indicators mandated. |
+
+**Post-Phase 1 re-check**: All three principles remain satisfied. No violations to justify.
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/001-landing-page/
+├── plan.md              # This file
+├── research.md          # Phase 0 output
+├── data-model.md        # Phase 1 output
+├── quickstart.md        # Phase 1 output
+├── checklists/
+│   └── requirements.md  # Spec quality checklist
+└── tasks.md             # Phase 2 output (/speckit.tasks — NOT created here)
+```
+
+### Source Code (repository root)
+
+```text
+src/
+├── components/
+│   └── ObfuscatedEmail.astro   # CSS-based email obfuscation component
+├── config/
+│   └── site.ts                 # Nav links, site metadata, services data array
+├── content/
+│   └── (blog/ if needed later) # Astro Content Collections
+├── layouts/
+│   └── BaseLayout.astro        # Theme layout (already provided by theme)
+└── pages/
+    ├── index.astro              # Homepage: Hero + Services sections
+    └── contact.astro            # Contact page: ObfuscatedEmail component
+```
+
+**Structure Decision**: Single-project layout following the astrostarterpro theme conventions. New files added are minimal: one new component (`ObfuscatedEmail.astro`), content additions to `site.ts`, and two pages (`index.astro` adapting the theme's homepage, `contact.astro` adapting the theme's contact page).
