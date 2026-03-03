@@ -64,3 +64,18 @@ src/
 ```
 
 **Structure Decision**: Single-project layout following the astrostarterpro theme conventions. New files added are minimal: one new component (`ObfuscatedEmail.astro`), content additions to `site.ts`, and two pages (`index.astro` adapting the theme's homepage, `contact.astro` adapting the theme's contact page).
+
+---
+
+## Implementation Notes
+
+*Added during execution — deviations and notable discoveries.*
+
+- **T001 workaround**: `npm create astro@latest` refuses to install into a non-empty directory. Installed into `./astro-temp` then moved all files to repo root.
+- **Theme `.gitignore` overwrite**: The theme's bootstrap overwrote the custom `.gitignore`. The `.github/agents/` exclusion had to be re-added after the theme copy.
+- **Theme analytics removed**: `BaseLayout.astro` shipped with `@vercel/speed-insights` and `@vercel/analytics` already imported and rendered. These were removed to comply with the no-analytics constraint (Spec Assumption A1).
+- **Theme `.github/` cleanup**: The theme included `.github/workflows/traffic.yml`, `.github/save_traffic.js`, and `.github/data/clones.json` — all removed as they track theme repository stats, not needed for the project.
+- **Navbar social links**: The theme Navbar included a GitHub button pointing to `siteConfig.socialLinks.github`. The Footer had Twitter, GitHub, Discord links. All replaced with a single `/contact` link since Appsthru has no configured social accounts.
+- **Schema.astro `sameAs`**: Was referencing `siteConfig.socialLinks.twitter/github` causing TypeScript errors after `socialLinks` was set to `{}`. Fixed by setting `sameAs: []`.
+- **`role="text"` on `<span>`**: Invalid ARIA role; removed from `ObfuscatedEmail.astro`. The `aria-label` on the `<span>` already provides the accessible name.
+- **Content pruning**: `src/content/`, `src/content.config.ts`, `src/pages/rss.xml.js`, blog-related components, and all blog public assets deleted with the phase 2 page pruning since the blog feature is out of scope.

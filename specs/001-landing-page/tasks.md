@@ -83,10 +83,10 @@
 
 **Purpose**: Final quality gates across both pages before merge.
 
-- [ ] T016 [P] Run `astro check`: confirm zero TypeScript type errors across all `.astro` and `.ts` files in `src/`
-- [ ] T017 [P] Audit `dist/` HTML output: open built files and confirm no third-party `<script>` tags, no analytics pixels, and no tracking code appear in any page
-- [ ] T018 Verify final `astro build` output shape: confirm `dist/index.html` and `dist/contact/index.html` exist; confirm `dist/about/`, `dist/services/`, `dist/blog/`, `dist/widgets/` do NOT exist
-- [ ] T019 [P] Update `specs/001-landing-page/plan.md` with an "Implementation Notes" section documenting any deviations from the original plan discovered during implementation
+- [X] T016 [P] Run `astro check`: confirm zero TypeScript type errors across all `.astro` and `.ts` files in `src/`
+- [X] T017 [P] Audit `dist/` HTML output: open built files and confirm no third-party `<script>` tags, no analytics pixels, and no tracking code appear in any page
+- [X] T018 Verify final `astro build` output shape: confirm `dist/index.html` and `dist/contact/index.html` exist; confirm `dist/about/`, `dist/services/`, `dist/blog/`, `dist/widgets/` do NOT exist
+- [X] T019 [P] Update `specs/001-landing-page/plan.md` with an "Implementation Notes" section documenting any deviations from the original plan discovered during implementation
 
 ---
 
