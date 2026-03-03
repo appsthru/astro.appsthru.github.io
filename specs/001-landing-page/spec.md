@@ -71,9 +71,9 @@ A prospective client visits the contact page to find Appsthru's email address. T
 ### Measurable Outcomes
 
 - **SC-001**: A visitor can identify Appsthru's primary value proposition within 10 seconds of the homepage loading.
-- **SC-002**: All pages achieve a Lighthouse performance score of ≥ 90 on desktop and mobile.
-- **SC-003**: The email address is not detectable as a plain-text string by an automated HTML parser on the contact page.
-- **SC-004**: The email address on the contact page is readable and usable with JavaScript disabled.
+- **SC-002**: All pages achieve a Lighthouse performance score of ≥ 90 on desktop and mobile. *(Measurable outcome for FR-007)*
+- **SC-003**: The email address is not detectable as a plain-text string by an automated HTML parser on the contact page. *(Measurable outcome for FR-005)*
+- **SC-004**: The email address on the contact page is readable and usable with JavaScript disabled. *(Measurable outcome for FR-006)*
 - **SC-005**: All pages pass WCAG 2.1 AA automated accessibility checks with zero critical violations.
 - **SC-006**: The homepage and contact page build successfully with zero errors.
 

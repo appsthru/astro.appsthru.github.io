@@ -21,8 +21,8 @@
 **Purpose**: Bootstrap the Astro project and configure it for GitHub Pages deployment.
 
 - [ ] T001 Bootstrap astrostarterpro Astro 5 project at repo root: run `npm create astro@latest -- --template devgelo-labs/astro-starter-pro`, accept defaults, and commit the initial theme files
-- [ ] T002 [P] Configure `astro.config.mjs` for GitHub Pages static export: set `site: 'https://appsthru.github.io'` and ensure `output: 'static'`
-- [ ] T003 [P] Create `.github/workflows/deploy.yml` for automated GitHub Pages deployment triggered on push to `main`, using `astro build` and the official `withastro/action`
+- [ ] T002 [P] Configure `astro.config.mjs` for GitHub Pages static export: set `site: 'https://appsthru.github.io'` and ensure `output: 'static'` *(after T001)*
+- [ ] T003 [P] Create `.github/workflows/deploy.yml` for automated GitHub Pages deployment triggered on push to `main`, using `astro build` and the official `withastro/action` *(after T001)*
 - [ ] T004 Verify setup (depends on T002): confirm `npm run dev` starts without errors and `npm run build` completes cleanly with the GitHub Pages config applied
 
 **Checkpoint**: Astro project bootstrapped and building — ready to strip and configure.
