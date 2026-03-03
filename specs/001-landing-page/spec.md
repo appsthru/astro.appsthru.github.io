@@ -2,7 +2,7 @@
 
 **Feature Branch**: `001-landing-page`  
 **Created**: 2026-03-03  
-**Status**: Draft  
+**Status**: Clarified  
 **Input**: User description: "A landing page with a hero section, services overview, and an obfuscated email contact on another page. The Astro theme is astrostarterpro."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -63,7 +63,7 @@ A prospective client visits the contact page to find Appsthru's email address. T
 ### Key Entities
 
 - **Hero**: The top section of the homepage — contains a headline, a subheadline, and a call-to-action link.
-- **Service**: A single entry in the services overview — has a name and a short description; optionally an icon or visual indicator.
+- **Service**: A single entry in the services overview — has a name, a short description, and a required icon.
 - **Contact Page**: A dedicated page housing the obfuscated email address and any supporting contact copy.
 
 ## Success Criteria *(mandatory)*
@@ -80,7 +80,11 @@ A prospective client visits the contact page to find Appsthru's email address. T
 ## Assumptions
 
 - **Astro theme**: The project uses the "astrostarterpro" Astro theme as the visual foundation. Layout and component choices will follow this theme's conventions.
-- **Services content**: The list of services and their descriptions will be supplied as content (Markdown or data files) during implementation. This spec defines the structural requirement, not the content.
+- **Services content**: The list of services and their descriptions will be supplied as content (Markdown or data files) during implementation. This spec defines the structural requirement, not the content. Each service entry MUST include an icon; the specific icon choice is an implementation detail.
 - **Contact email**: The actual email address to display will be provided during implementation.
 - **Navigation**: Both the homepage and contact page are reachable via the site's main navigation. The exact navigation structure is an implementation detail.
+- **Two pages only**: This feature delivers exactly two pages — the homepage (`/`) and the contact page (`/contact`). All other pages shipped by the astrostarterpro theme (About, Services, Blog, Widgets) MUST be removed. The main navigation MUST contain only "Home" and "Contact" links.
+- **Hero visual**: The hero section uses a decorative background (gradient or abstract shape). No real photograph or illustration is required. FR-008 (alt text) does not apply to the hero background as it is purely decorative.
+- **No analytics**: The site MUST NOT include any visitor analytics or tracking scripts. No third-party tracking scripts are permitted. This decision eliminates all GDPR cookie consent requirements for this feature.
 - **No contact form**: The contact mechanism is email-only for this feature; no form submission is required.
+- **Contact page content**: The contact page MUST include a page heading, a short intro sentence (e.g., "Get in touch with us at…"), and the obfuscated email address. No additional contact details (phone, address, social links) are required for this feature.
