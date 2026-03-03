@@ -1,0 +1,23 @@
+---
+/**
+ * ObfuscatedEmail — renders an email address hidden from scrapers.
+ * Technique: CSS `direction: rtl; unicode-bidi: bidi-override` reverses the
+ * string visually. The HTML source contains the reversed string, so crawlers
+ * that read raw HTML get garbage, while browsers display it correctly.
+ * No JavaScript required (FR-006).
+ */
+interface Props {
+  email: string;
+  /** Optional CSS class forwarded to the outer element */
+  class?: string;
+}
+
+const { email, class: className = "" } = Astro.props;
+const reversed = email.split("").reverse().join("");
+---
+
+<span
+  class={`select-all font-mono ${className}`}
+  style="direction: rtl; unicode-bidi: bidi-override;"
+  aria-label={`Email address: ${email}`}
+>{reversed}</span>
