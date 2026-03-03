@@ -50,7 +50,7 @@ A prospective client visits the contact page to find Appsthru's email address. T
 ### Functional Requirements
 
 - **FR-001**: The homepage MUST display a hero section containing a headline, a subheadline, and a call-to-action link pointing to the contact page.
-- **FR-002**: The homepage MUST display a services overview section listing the services offered by Appsthru, each with a name and a short description.
+- **FR-002**: The homepage MUST display a services overview section listing the services offered by Appsthru, each with a name and a short description (≤ 25 words).
 - **FR-003**: A dedicated contact page MUST exist at a navigable, stable URL accessible from the site's main navigation.
 - **FR-004**: The contact page MUST display the Appsthru email address in a human-readable format.
 - **FR-005**: The email address MUST be obfuscated so that it does not appear as a plain-text string in the page HTML source.

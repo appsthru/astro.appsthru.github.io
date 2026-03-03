@@ -23,7 +23,7 @@
 - [ ] T001 Bootstrap astrostarterpro Astro 5 project at repo root: run `npm create astro@latest -- --template devgelo-labs/astro-starter-pro`, accept defaults, and commit the initial theme files
 - [ ] T002 [P] Configure `astro.config.mjs` for GitHub Pages static export: set `site: 'https://appsthru.github.io'` and ensure `output: 'static'`
 - [ ] T003 [P] Create `.github/workflows/deploy.yml` for automated GitHub Pages deployment triggered on push to `main`, using `astro build` and the official `withastro/action`
-- [ ] T004 [P] Verify setup: confirm `npm run dev` starts without errors and `npm run build` completes cleanly on the unmodified theme
+- [ ] T004 Verify setup (depends on T002): confirm `npm run dev` starts without errors and `npm run build` completes cleanly with the GitHub Pages config applied
 
 **Checkpoint**: Astro project bootstrapped and building — ready to strip and configure.
 
@@ -52,9 +52,10 @@
 
 - [ ] T007 [US1] Add `HeroContent` data to `src/config/site.ts`: `headline` (punchy H1 copy), `subheadline` (supporting sentence), and primary CTA `{ label: 'Get in touch', href: '/contact', variant: 'primary' }`
 - [ ] T008 [US1] Add `Service[]` array to `src/config/site.ts`: 3 or more entries each with `name` (string), `description` (plain language, ≤ 25 words), and `icon` (astrostarterpro icon identifier)
-- [ ] T009 [US1] Build `src/pages/index.astro`: import `BaseLayout`, `Hero` widget, and `ServiceList`/`Features` widget from the theme; wire `Hero` to `HeroContent` from `site.ts` with a decorative Tailwind gradient/shape as background; wire `ServiceList`/`Features` to `Service[]` from `site.ts`
+- [ ] T008b [US1] **Copy review** — review headline, subheadline, and all service descriptions against Constitution Principle I: plain language, ≤ 25 words per service description, consistent professional tone; get sign-off before proceeding to T009
+- [ ] T009 [US1] Build `src/pages/index.astro`: import `BaseLayout`, `Hero` widget, and `ServiceList`/`Features` widget from the theme; wire `Hero` to `HeroContent` from `site.ts` with a decorative Tailwind gradient/shape as background; wire `ServiceList`/`Features` to `Service[]` from `site.ts`; confirm all `<img>` elements carry meaningful `alt` text and purely decorative elements use `alt=""`
 - [ ] T010 [US1] Validate homepage: confirm hero headline, subheadline, and CTA button are visible; confirm services section renders all entries with icons; confirm CTA button navigates to `/contact`; confirm `astro build` passes with zero errors
-- [ ] T011 [US1] Run Lighthouse audit on `/` (desktop and mobile): confirm performance score ≥ 90 and zero WCAG 2.1 AA critical violations
+- [ ] T011 [US1] Run Lighthouse audit on `/` (desktop and mobile): confirm performance score ≥ 90 and zero WCAG 2.1 AA critical violations; tab through all interactive elements in a browser and confirm visible focus indicators appear on each
 
 **Checkpoint**: Homepage fully functional and independently testable. US1 acceptance criteria met. ✅ MVP ready.
 
@@ -68,8 +69,9 @@
 
 ### Implementation for User Story 2
 
+- [ ] T012b [US2] **Email gate** — confirm the real Appsthru email address has been set in `src/config/site.ts` (replacing the placeholder from T006) before building the contact page; do not proceed to T013 with a placeholder value
 - [ ] T012 [US2] Create `src/components/ObfuscatedEmail.astro`: accept props `email: string` and `label?: string`; reverse the display string at build time; render `<span style="direction: rtl; unicode-bidi: bidi-override;" aria-label={email} title="Email address">{reversed}</span>` — no JavaScript, no `client:*` directive
-- [ ] T013 [US2] Build `src/pages/contact.astro`: import `BaseLayout` and `ObfuscatedEmail`; render an `<h1>Contact</h1>`, a short intro `<p>` sentence (e.g., "Get in touch with us at"), and `<ObfuscatedEmail email={siteConfig.email} />`
+- [ ] T013 [US2] Build `src/pages/contact.astro`: import `BaseLayout` and `ObfuscatedEmail`; render an `<h1>Contact</h1>`, a short intro `<p>` sentence (e.g., "Get in touch with us at"), and `<ObfuscatedEmail email={siteConfig.email} />`; confirm no `<img>` elements are present without `alt` text
 - [ ] T014 [US2] Verify email obfuscation: view `/contact` page source and confirm the actual email address does not appear as a plain-text string; confirm the address displays correctly in the browser; open DevTools → disable JavaScript → reload and confirm the address is still human-readable
 - [ ] T015 [P] [US2] Run Lighthouse audit on `/contact` (desktop and mobile): confirm performance score ≥ 90 and zero WCAG 2.1 AA critical violations
 
@@ -107,8 +109,8 @@ Phase 5: Polish         → depends on Phase 3 + Phase 4
 
 ### Within Each User Story
 
-- T007 → T008 → T009 (same file `site.ts` then page `index.astro`)
-- T012 → T013 (component must exist before page uses it)
+- T007 → T008 → **T008b (copy review)** → T009 (same file `site.ts`, then copy review, then page `index.astro`)
+- **T012b (email gate)** → T012 → T013 (confirm real email, then component, then page)
 - Validation tasks (T010, T011, T014, T015) follow their implementation tasks
 
 ### Parallel Opportunities

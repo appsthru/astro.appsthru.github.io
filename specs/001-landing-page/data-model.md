@@ -60,7 +60,7 @@ A single entry in the services overview section. Stored as an array in `src/conf
 |-------|------|----------|-------------|
 | `name` | `string` | ✅ | Service display name |
 | `description` | `string` | ✅ | One or two sentence summary (≤ 25 words recommended) |
-| `icon` | `string` | ❌ | Icon identifier compatible with the theme's icon system |
+| `icon` | `string` | ✅ | Icon identifier compatible with the theme's icon system (required; specific icon chosen during implementation) |
 
 **Validation rules**:
 - `name` must be non-empty
