@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { useTranslations } from "../../i18n/translations";
+import Hero from "../../components/widgets/Hero.astro";
+import ServiceList from "../../components/widgets/ServiceList.astro";
+
+const t = useTranslations("en");
+
+const metadata = {
+  title: t.meta.home.title,
+  description: t.meta.home.description,
+  ignoreTitleTemplate: true,
+};
+---
+
+<BaseLayout {metadata}>
+  <Hero
+    title={t.hero.title}
+    tagline={t.hero.tagline}
+    description={t.hero.description}
+    actions={[
+      {
+        text: t.hero.cta,
+        href: "/en/contact",
+        variant: "primary",
+        icon: "lucide:mail",
+        ariaLabel: t.hero.cta,
+      },
+    ]}
+  />
+  <ServiceList
+    tagline={t.services.tagline}
+    title={t.services.title}
+    subtitle={t.services.subtitle}
+    services={t.services.items}
+  />
+</BaseLayout>

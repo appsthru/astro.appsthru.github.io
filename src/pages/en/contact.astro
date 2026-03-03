@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { siteConfig } from "../../config/site";
+import { useTranslations } from "../../i18n/translations";
+import ObfuscatedEmail from "../../components/ui/ObfuscatedEmail.astro";
+
+const t = useTranslations("en");
+
+const metadata = {
+  title: t.meta.contact.title,
+  description: t.meta.contact.description,
+};
+---
+
+<BaseLayout {metadata}>
+  <section class="mx-auto max-w-2xl px-4 py-24 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl font-bold tracking-tight text-foreground mb-4">
+      {t.contact.h1}
+    </h1>
+    <p class="text-lg text-muted-foreground mb-8">
+      {t.contact.intro}
+    </p>
+    <div
+      class="inline-flex items-center gap-3 rounded-2xl border border-border bg-card px-8 py-5 shadow-sm"
+    >
+      <span class="text-muted-foreground text-sm font-medium"
+        >{t.contact.emailLabel}</span
+      >
+      <ObfuscatedEmail
+        email={siteConfig.email}
+        class="text-foreground text-base"
+      />
+    </div>
+  </section>
+</BaseLayout>

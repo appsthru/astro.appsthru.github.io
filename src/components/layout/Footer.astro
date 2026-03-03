@@ -1,5 +1,9 @@
 ---
 import { siteConfig } from "../../config/site";
+import { useTranslations, type Lang } from "../../i18n/translations";
+
+const lang = (Astro.currentLocale ?? "fr") as Lang;
+const t = useTranslations(lang);
 ---
 
 <footer class="mt-20 border-t border-border bg-card">
@@ -7,15 +11,15 @@ import { siteConfig } from "../../config/site";
     <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
       <div class="flex flex-col items-center gap-2 md:items-start">
         <span class="text-lg font-bold text-foreground">{siteConfig.name}</span>
-        <p class="text-sm text-muted-foreground">
+        <p class="text-sm text-muted-foreground max-w-xs">
           {siteConfig.description}
         </p>
       </div>
       <div class="flex items-center gap-6">
         <a
-          href="/contact"
+          href={lang === "fr" ? "/contact" : "/en/contact"}
           class="text-muted-foreground transition-colors hover:text-primary"
-          >Contact</a
+          >{t.footer.contact}</a
         >
       </div>
     </div>
@@ -23,7 +27,7 @@ import { siteConfig } from "../../config/site";
       class="mt-8 border-t border-border pt-8 text-center text-xs text-muted-foreground"
     >
       &copy; {new Date().getFullYear()}
-      {siteConfig.author}. All rights reserved.
+      {siteConfig.name}. {t.footer.rights}
     </div>
   </div>
 </footer>

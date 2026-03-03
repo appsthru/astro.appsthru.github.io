@@ -7,6 +7,11 @@ import remarkReadingTime from "remark-reading-time";
 export default defineConfig({
   site: "https://appsthru.github.io",
   output: "static",
+  i18n: {
+    defaultLocale: "fr",
+    locales: ["fr", "en"],
+    routing: { prefixDefaultLocale: false },
+  },
   integrations: [sitemap(), icon()],
   markdown: {
     remarkPlugins: [
