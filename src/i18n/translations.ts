@@ -21,6 +21,8 @@ const fr = {
     switchLang: "English",
   },
   footer: {
+    tagline:
+      "Experts en intégration d'applications et observabilité. De l'idée à la réalité.",
     contact: "Contact",
     rights: "Tous droits réservés.",
   },
@@ -86,6 +88,8 @@ const en: typeof fr = {
     switchLang: "Français",
   },
   footer: {
+    tagline:
+      "App integration and observability experts. From idea to reality.",
     contact: "Contact",
     rights: "All rights reserved.",
   },
